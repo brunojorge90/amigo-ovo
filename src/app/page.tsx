@@ -51,8 +51,15 @@ function buildWhatsAppUrl(phone: string, giverName: string, secretToken: string)
   const cleaned = phone.replace(/\D/g, '');
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const link = `${origin}/ver?t=${secretToken}`;
-  const message = `🐰 Olá, ${giverName}! Clique no link abaixo para descobrir quem você tirou no Amigo Ovo 🥚🎁\n\n${link}\n\nNão conta pra ninguém! 🤫`;
-  return `https://wa.me/55${cleaned}?text=${encodeURIComponent(message)}`;
+  const message = [
+    `Ola ${giverName}!`,
+    `Clique no link para ver quem voce tirou no Amigo Ovo:`,
+    ``,
+    link,
+    ``,
+    `Nao conta pra ninguem! :)`
+  ].join('%0A');
+  return `https://wa.me/55${cleaned}?text=${message}`;
 }
 
 function formatPhoneDisplay(digits: string): string {
